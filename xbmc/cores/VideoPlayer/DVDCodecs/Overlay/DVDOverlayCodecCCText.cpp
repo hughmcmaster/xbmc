@@ -26,8 +26,10 @@ namespace
 constexpr double DEFAULT_DURATION = 20.0 * (double)DVD_TIME_BASE;
 } // namespace
 
-CDVDOverlayCodecCCText::CDVDOverlayCodecCCText()
-  : CDVDOverlayCodec("CC Text Subtitle Decoder"), m_pOverlay(nullptr)
+CDVDOverlayCodecCCText::CDVDOverlayCodecCCText(bool captionsAlign)
+  : CDVDOverlayCodec("CC Text Subtitle Decoder"),
+    m_pOverlay(nullptr),
+    m_captionsAlign(captionsAlign)
 {
   m_prevSubId = NO_SUBTITLE_ID;
   m_prevPTSStart = 0.0;
@@ -139,6 +141,6 @@ std::shared_ptr<CDVDOverlay> CDVDOverlayCodecCCText::GetOverlay()
   if (m_pOverlay)
     return nullptr;
   m_pOverlay = CreateOverlay();
-  m_pOverlay->SetTextAlignEnabled(true);
+  m_pOverlay->SetTextAlignEnabled(m_captionsAlign);
   return m_pOverlay;
 }

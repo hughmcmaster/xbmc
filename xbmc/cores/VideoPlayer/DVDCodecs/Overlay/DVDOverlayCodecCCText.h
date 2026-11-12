@@ -17,7 +17,11 @@ class CDVDOverlay;
 class CDVDOverlayCodecCCText : public CDVDOverlayCodec, private CSubtitlesAdapter
 {
 public:
-  CDVDOverlayCodecCCText();
+  /*!
+   * \param captionsAlign Apply the closed caption text alignment setting to the overlay
+   *        instead of the regular subtitle style
+   */
+  explicit CDVDOverlayCodecCCText(bool captionsAlign = true);
   ~CDVDOverlayCodecCCText() override = default;
   bool Open(CDVDStreamInfo& hints, CDVDCodecOptions& options) override;
   OverlayMessage Decode(DemuxPacket* pPacket) override;
@@ -30,6 +34,7 @@ public:
 
 private:
   std::shared_ptr<CDVDOverlay> m_pOverlay;
+  bool m_captionsAlign;
   int m_prevSubId;
   double m_prevPTSStart;
   std::string m_prevText;
