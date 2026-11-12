@@ -212,6 +212,12 @@ class CDemuxStreamTeletext : public CDemuxStream
 {
 public:
   CDemuxStreamTeletext() : CDemuxStream(StreamType::TELETEXT) {}
+
+  /*!
+   * \brief DVB teletext_descriptor entries (EN 300 468 6.2.43), 5 bytes each: ISO 639 language
+   *        code, teletext_type/magazine and page number. Empty when the demuxer provides none.
+   */
+  std::vector<uint8_t> descriptor;
 };
 
 class CDemuxStreamAudioID3 : public CDemuxStream
